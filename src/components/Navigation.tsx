@@ -1,165 +1,68 @@
-'use client'
-
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import Terminal from './Terminal'
+import { LanguageProps, profile } from './profile'
 
-const navItems = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Contact', href: '#contact' },
-]
+const sections = ['home', 'experience', 'projects', 'skills', 'contact']
 
-export default function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
+export default function Navigation({ fr, changeLanguage }: LanguageProps & { changeLanguage: () => void }) {
+  const [active, setActive] = useState('home')
+  const [open, setOpen] = useState(false)
+  const menu = useRef<HTMLButtonElement>(null)
+  const firstLink = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
+    if (open) firstLink.current?.focus({ preventScroll: true })
+  }, [open])
+  const labels = fr
+    ? ['Accueil', 'Expérience', 'Projets', 'Compétences', 'Contact']
+    : ['Home', 'Experience', 'Projects', 'Skills', 'Contact']
 
-      // Check if at bottom of page - activate last section (contact)
-      const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100
-      if (isAtBottom) {
-        setActiveSection('contact')
-        return
-      }
-
-      // Update active section based on scroll position
-      const sections = navItems.map(item => item.href.substring(1))
-      for (const section of sections.reverse()) {
-        const element = document.getElementById(section)
-        if (element) {
-          const rect = element.getBoundingClientRect()
-          if (rect.top <= 100) {
-            setActiveSection(section)
-            break
-          }
-        }
-      }
+  useEffect(() => {
+    const targets = sections.map(id => document.getElementById(id)!)
+    function trackSection() {
+      const current = targets.filter(el => el.getBoundingClientRect().top <= 130).pop()
+      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
+      setActive(bottom ? 'contact' : current?.id ?? 'home')
     }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    trackSection()
+    window.addEventListener('scroll', trackSection, { passive: true })
+    window.addEventListener('resize', trackSection)
+    return () => {
+      window.removeEventListener('scroll', trackSection)
+      window.removeEventListener('resize', trackSection)
+    }
   }, [])
 
   return (
-    <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-aws-dark/80 backdrop-blur-xl border-b border-aws-border'
-            : 'bg-transparent'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <motion.a
-              href="#home"
-              className="flex items-center group"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <span className="font-display font-bold text-xl tracking-wide text-white">
-                Rayan Zouch
-              </span>
-            </motion.a>
-
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1">
-              {navItems.map((item, index) => (
-                <motion.a
-                  key={item.name}
-                  href={item.href}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  className={`relative px-4 py-2 text-sm font-medium transition-colors ${
-                    activeSection === item.href.substring(1)
-                      ? 'text-white'
-                      : 'text-gray-400 hover:text-white'
-                  }`}
-                >
-                  {item.name}
-                  {activeSection === item.href.substring(1) && (
-                    <motion.div
-                      layoutId="activeSection"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-terminal-green"
-                      initial={false}
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </motion.a>
-              ))}
-            </div>
-
-            {/* CTA Button */}
-            <motion.a
-              href="/Resume_Rayan_ZOUCH.pdf"
-              download
-              className="hidden md:flex items-center gap-2 px-5 py-2.5 bg-terminal-green/20 border border-terminal-green/50 rounded-lg font-medium text-sm text-terminal-green hover:bg-terminal-green/30 transition-all"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Download Resume
-            </motion.a>
-
-            {/* Mobile Menu Button */}
-            <motion.button
-              className="md:hidden p-2 text-gray-400 hover:text-white"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              whileTap={{ scale: 0.9 }}
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </motion.button>
-          </div>
+    <header className="topbar" onKeyDown={e => {
+      if (open && e.key === 'Escape') {
+        setOpen(false)
+        menu.current?.focus()
+      }
+    }} onBlur={e => {
+      if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+    }}>
+      <div className="wrap nav-row">
+        <a className="brand" href="#home" aria-label={profile.name} onClick={() => setOpen(false)} />
+        <nav id="navigation" className={open ? 'menu expanded' : 'menu'} aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
+          {sections.map((id, index) => (
+            <a key={id} ref={index === 0 ? firstLink : undefined} href={'#' + id} aria-current={id === active ? 'location' : undefined}
+              onClick={() => setOpen(false)}>{labels[index]}</a>
+          ))}
+        </nav>
+        <div className="nav-tools">
+          <button className="language" type="button" aria-label={fr ? 'Switch to English' : 'Passer en français'}
+            onClick={() => { changeLanguage(); setOpen(false) }}>
+            <span className={!fr ? 'chosen' : ''}>EN</span><span aria-hidden="true">/</span><span className={fr ? 'chosen' : ''}>FR</span>
+          </button>
+          <Terminal fr={fr} />
+          <button type="button" className="menu-toggle icon-button" ref={menu} aria-controls="navigation"
+            aria-label={open ? (fr ? 'Fermer' : 'Close menu') : 'Menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
         </div>
-      </motion.nav>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 md:hidden"
-          >
-            <div className="absolute inset-0 bg-aws-dark/95 backdrop-blur-xl" />
-            <nav className="relative flex flex-col items-center justify-center h-full gap-8">
-              {navItems.map((item, index) => (
-                <motion.a
-                  key={item.name}
-                  href={item.href}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-2xl font-display font-medium text-gray-300 hover:text-white transition-colors"
-                >
-                  {item.name}
-                </motion.a>
-              ))}
-              <a
-                href="/Resume_Rayan_ZOUCH.pdf"
-                download
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="rounded-lg border border-terminal-green/50 px-5 py-2.5 font-medium text-terminal-green"
-              >
-                Download Resume
-              </a>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+      </div>
+    </header>
   )
 }

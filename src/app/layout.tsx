@@ -1,44 +1,25 @@
 import type { Metadata } from 'next'
 import './globals.css'
 
+const title = 'Rayan Zouch | Cloud & Infrastructure Engineer'
+const description = 'Paris-based engineer with experience in production networks at Amazon and threat intelligence at PwC. Explore my AWS and Python projects.'
+
 export const metadata: Metadata = {
-  title: 'Rayan Zouch — Portfolio',
-  description: 'Personal portfolio of Rayan Zouch, showcasing projects and experience in cloud and infrastructure.',
-  keywords: ['Cloud Engineer', 'AWS', 'DevOps', 'Infrastructure', 'Rayan Zouch', 'Portfolio'],
+  title,
+  description,
   authors: [{ name: 'Rayan Zouch' }],
-  openGraph: {
-    title: 'Rayan Zouch — Portfolio',
-    description: 'Personal portfolio of Rayan Zouch.',
-    type: 'website',
-    locale: 'en_US',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Rayan Zouch — Portfolio',
-    description: 'Personal portfolio of Rayan Zouch.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  icons: { icon: '/rz.svg' },
+  openGraph: { title, description, type: 'website', locale: 'en_US', alternateLocale: 'fr_FR' },
+  twitter: { card: 'summary', title, description },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <head>
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body className="bg-aws-dark text-gray-100 antialiased">
-        <div className="noise-overlay" />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   )
 }

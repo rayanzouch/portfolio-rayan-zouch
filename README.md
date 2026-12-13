@@ -1,92 +1,28 @@
-# Rayan Zouch — Portfolio
+# Rayan Zouch | Portfolio
 
-Modern personal portfolio built with Next.js and deployed as a static site on Cloudflare Pages.
+A bilingual portfolio for cloud and infrastructure engineering. Built with Next.js 15, React and TypeScript. The app exports a static site for Cloudflare Pages.
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue?style=flat-square&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-38bdf8?style=flat-square&logo=tailwind-css)
-![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-Hosting-f38020?style=flat-square&logo=cloudflare)
+## Development
 
-## Features
+Use Node.js 22 and npm.
 
-- Modern dark UI with AWS-inspired accents
-- Smooth animations powered by Framer Motion
-- Fully responsive layout
-- SEO-ready metadata
-- Static export for fast, low-cost hosting
-
-## Tech Stack
-
-- Next.js 14 (App Router)
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- Cloudflare Pages (static hosting)
-
-## Quick Start
-
-### Prerequisites
-- Node.js 18+
-- npm
-
-### Install & Run
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`
+Open [localhost:3000](http://localhost:3000). Run `npm run build` for the production export in `out/`.
 
-### Build (Static Export)
+## Content and design
 
-```bash
-npm run build
-```
+- Edit English and French profile data in `src/components/profile.ts`. The terminal and the visible sections use the same experience and project data.
+- Replace `public/Resume_Rayan_ZOUCH.pdf` to update the downloadable résumé.
+- Change colors, typography and responsive layouts in `src/app/globals.css`.
+- The RZ mark and server illustration are local SVGs. Geist is self-hosted under the [SIL Open Font License](public/fonts/OFL.txt).
+- English is the default language. The EN/FR control saves the visitor’s preference locally when available.
 
-The static site is generated in the `out` folder.
+## Checks before publishing
 
-## Deployment (Cloudflare Pages)
+Test both languages at phone and desktop sizes. Check keyboard navigation, the project dialogs, résumé download, email copy and the terminal. The terminal accepts a fixed list of portfolio commands, shown with `help`. It never executes shell commands.
 
-1. Create a new Pages project from your GitHub repo.
-2. Build settings:
-Framework preset: `Next.js (Static HTML Export)`
-Build command: `npm run build`
-Output directory: `out`
-3. Deploy.
-
-Your site will be available at `https://<project>.pages.dev`.
-
-## Project Structure
-
-```
-portfolio-rayan-zouch/
-├── src/
-│   ├── app/
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   └── components/
-│       ├── Navigation.tsx
-│       ├── Hero.tsx
-│       ├── About.tsx
-│       ├── Experience.tsx
-│       ├── Projects.tsx
-│       ├── Skills.tsx
-│       ├── Contact.tsx
-│       └── Footer.tsx
-├── public/
-└── out/
-```
-
-## Customization
-
-- Colors: `tailwind.config.ts`
-- Content: `Hero.tsx`, `About.tsx`, `Experience.tsx`, `Projects.tsx`, `Skills.tsx`, `Contact.tsx`
-
-## Contact
-
-**Rayan Zouch**  
-Email: rayan.zouch12@gmail.com  
-LinkedIn: linkedin.com/in/rayan-zouch  
-GitHub: github.com/rayanzouch
+For Cloudflare Pages, use `npm run build` and the output directory `out`.
