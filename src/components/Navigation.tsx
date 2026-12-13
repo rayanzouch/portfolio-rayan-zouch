@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react'
 import Terminal from './Terminal'
 import { LanguageProps, profile } from './profile'
 
-const sections = ['home', 'experience', 'projects', 'skills', 'contact']
+const sections = ['home', 'experience', 'projects', 'skills', 'gaming', 'contact']
 
 export default function Navigation({ fr, changeLanguage }: LanguageProps & { changeLanguage: () => void }) {
   const [active, setActive] = useState('home')
@@ -15,22 +15,25 @@ export default function Navigation({ fr, changeLanguage }: LanguageProps & { cha
     if (open) firstLink.current?.focus({ preventScroll: true })
   }, [open])
   const labels = fr
-    ? ['Accueil', 'Expérience', 'Projets', 'Compétences', 'Contact']
-    : ['Home', 'Experience', 'Projects', 'Skills', 'Contact']
+    ? ['Accueil', 'Expérience', 'Projets', 'Compétences', 'Jeux vidéo', 'Contact']
+    : ['Home', 'Experience', 'Projects', 'Skills', 'Gaming', 'Contact']
 
   useEffect(() => {
     const targets = sections.map(id => document.getElementById(id)!)
     function trackSection() {
       const current = targets.filter(el => el.getBoundingClientRect().top <= 130).pop()
       const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
-      setActive(bottom ? 'contact' : current?.id ?? 'home')
+      const section = bottom && window.location.hash === '#gaming' ? 'gaming' : 'contact'
+      setActive(bottom ? section : current?.id ?? 'home')
     }
     trackSection()
     window.addEventListener('scroll', trackSection, { passive: true })
     window.addEventListener('resize', trackSection)
+    window.addEventListener('hashchange', trackSection)
     return () => {
       window.removeEventListener('scroll', trackSection)
       window.removeEventListener('resize', trackSection)
+      window.removeEventListener('hashchange', trackSection)
     }
   }, [])
 
@@ -44,7 +47,7 @@ export default function Navigation({ fr, changeLanguage }: LanguageProps & { cha
       if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
     }}>
       <div className="wrap nav-row">
-        <a className="brand" href="#home" aria-label={profile.name} onClick={() => setOpen(false)} />
+        <a className="brand" href="#home" onClick={() => setOpen(false)}>{profile.name}</a>
         <nav id="navigation" className={open ? 'menu expanded' : 'menu'} aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
           {sections.map((id, index) => (
             <a key={id} ref={index === 0 ? firstLink : undefined} href={'#' + id} aria-current={id === active ? 'location' : undefined}

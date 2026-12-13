@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Terminal as Prompt, X } from 'lucide-react'
-import { introduction, LanguageProps, positions, profile, projects, qualifications, skillGroups } from './profile'
+import { games, introduction, LanguageProps, positions, profile, projects, qualifications, skillGroups } from './profile'
 
 type Entry = { command: string, result: string }
 
@@ -13,6 +13,7 @@ function commands(fr: boolean): Record<string, string> {
     education: qualifications(fr).map(q => [q.date, q.title, q.detail].filter(Boolean).join(' · ')).join('\n'),
     skills: skillGroups(fr).map(g => g.title + ' / ' + g.tools.join(', ')).join('\n'),
     projects: projects(fr).map(p => p.title + '\n' + p.description).join('\n\n'),
+    gaming: games(fr).map(g => [g.game, g.rank, g.top, g.favorites].filter(Boolean).join(' · ')).join('\n'),
     contact: [profile.email, profile.phone, profile.github, profile.linkedin].join('\n'),
     resume: fr ? 'Téléchargement du CV…' : 'Downloading CV…',
     clear: '',

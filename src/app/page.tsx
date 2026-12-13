@@ -8,6 +8,7 @@ import Experience from '@/components/Experience'
 import Projects from '@/components/Projects'
 import Skills from '@/components/Skills'
 import About from '@/components/About'
+import Gaming from '@/components/Gaming'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 
@@ -42,6 +43,7 @@ export default function Home() {
         <Projects fr={fr} />
         <Skills fr={fr} />
         <About fr={fr} />
+        <Gaming fr={fr} />
         <Contact fr={fr} />
       </main>
       <Footer fr={fr} />

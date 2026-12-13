@@ -17,8 +17,8 @@ export default function Contact({ fr }: LanguageProps) {
   return (
     <section id="contact" className="contact" aria-labelledby="connect">
       <div className="wrap">
-        <h2 id="connect">{fr ? 'Me contacter' : 'Get in touch'}<span>.</span></h2>
-        <p>{fr ? 'Je recherche un CDI en cloud, réseaux ou infrastructure.' : 'I’m looking for a full-time role in cloud, networking or infrastructure.'}</p>
+        <h2 id="connect">Contact</h2>
+        <p>{fr ? 'Je cherche un CDI en cloud, en infrastructure ou en réseaux. Le plus simple pour me joindre, c’est par mail.' : 'I’m looking for a full-time role in cloud, infrastructure or networking. Email is the best way to reach me.'}</p>
         <div className="email">
           <a href={'mailto:' + profile.email}>{profile.email} <ArrowUpRight aria-hidden /></a>
           <button type="button" className="icon-button" onClick={copyEmail} aria-label={fr ? 'Copier l’adresse e-mail' : 'Copy email address'}>

@@ -1,35 +1,65 @@
-import { ArrowDown, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Download, Github, Linkedin, Mail, Moon, Sun } from 'lucide-react'
 import { introduction, LanguageProps, profile } from './profile'
 
-export default function Hero({ fr }: LanguageProps) {
-  const { status, title, bio } = introduction(fr)
+function Paris({ fr }: LanguageProps) {
+  const [night, setNight] = useState(false)
+  const [time, setTime] = useState('')
+
+  useEffect(() => {
+    const clock = new Intl.DateTimeFormat('fr-FR', {
+      timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit',
+    })
+    const tick = () => setTime(clock.format(new Date()))
+    tick()
+    const timer = window.setInterval(tick, 15000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const switchView = night
+    ? (fr ? 'Coucher de soleil' : 'Sunset')
+    : (fr ? 'Vue de nuit' : 'Night view')
+
   return (
-    <section id="home" className="hero" aria-labelledby="name">
-      <div className="wrap hero-inner">
-        <div className="intro">
-          <div className="meta">
-            <span><i className="online" />{status}</span>
-            <span><MapPin size={16} aria-hidden />{profile.city}</span>
-          </div>
-          <h1 id="name">{profile.name}<span>.</span></h1>
-          <p className="role">{title}</p>
-          <p className="bio">{bio}</p>
-          <div className="actions">
-            <a className="button primary" href="#projects">
-              {fr ? 'Mes projets' : 'View projects'} <ArrowDown size={18} aria-hidden />
-            </a>
-            <a className="button secondary" href={profile.resume} download>
-              {fr ? 'Télécharger le CV' : 'Download CV'} <Download size={18} aria-hidden />
-            </a>
-          </div>
-          <div className="social">
-            <a href={profile.github} aria-label="GitHub" target="_blank" rel="noreferrer"><Github /></a>
-            <a href={profile.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer"><Linkedin /></a>
-            <a href={'mailto:' + profile.email} aria-label="Email"><Mail /></a>
-          </div>
+    <figure className="paris">
+      <button type="button" className="city-switch" onClick={() => setNight(!night)}
+        aria-label={fr ? 'Paris, changer de vue' : 'Paris, change view'} aria-pressed={night}>
+        <span className={night ? 'sky night' : 'sky'} />
+        <span className="caption">
+          <span>{profile.city}{time && <> · <time>{time}</time></>}</span>
+          <span>{night ? <Sun size={15} /> : <Moon size={15} />}{switchView}</span>
+        </span>
+      </button>
+    </figure>
+  )
+}
+
+export default function Hero({ fr }: LanguageProps) {
+  const { bio } = introduction(fr)
+  return (
+    <section id="home" className="wrap hero" aria-labelledby="name">
+      <div className="intro">
+        <h1 id="name">{fr ? 'Salut, c’est ' : 'Hi, I’m '}<span>Rayan<svg viewBox="0 0 200 13" aria-hidden>
+          <path d="M3 10 Q74 -1 196 6 Q164 5 145 9" />
+        </svg></span>.</h1>
+        <p className="bio">{bio}</p>
+        <p className="bio">
+          {fr ? (
+            <>Je joue aussi pas mal <a href="#gaming">en classé</a>. J’ai même codé <a className="primary" href="#projects">un bot Discord</a> pour transformer des clips Twitch en vidéos verticales.</>
+          ) : (
+            <>I play a lot of <a href="#gaming">ranked games</a> too. I even built a <a className="primary" href="#projects">Discord bot</a> that turns Twitch clips into vertical videos.</>
+          )}
+        </p>
+        <div className="actions">
+          <a className="secondary" href={profile.resume} download>
+            <Download size={17} aria-hidden />{fr ? 'Télécharger le CV' : 'Download CV'}
+          </a>
+          <a href={profile.github} aria-label="GitHub" target="_blank" rel="noreferrer"><Github /></a>
+          <a href={profile.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer"><Linkedin /></a>
+          <a href={'mailto:' + profile.email} aria-label="Email"><Mail /></a>
         </div>
-        <div className="infrastructure" aria-hidden="true" />
       </div>
+      <Paris fr={fr} />
     </section>
   )
 }

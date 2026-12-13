@@ -15,9 +15,17 @@ export function introduction(fr: boolean) {
     title: fr ? 'Ingénieur Cloud & Infrastructure' : 'Cloud & Infrastructure Engineer',
     status: fr ? 'Ouvert aux opportunités' : 'Open to work',
     bio: fr
-      ? 'Chez Amazon, j’ai géré les réseaux de deux centres logistiques et développé un outil de supervision sur AWS.'
-      : 'At Amazon, I managed networks for two fulfillment centers and built a printer monitoring tool on AWS.',
+      ? 'Je suis ingénieur cloud et réseaux à Paris. Chez Amazon, je m’occupais de l’infrastructure de deux centres logistiques près de Lyon.'
+      : 'I’m a cloud and infrastructure engineer based in Paris. At Amazon, I looked after the networks at two fulfillment centers near Lyon.',
   }
+}
+
+export function games(fr: boolean) {
+  return [
+    { game: 'Overwatch', favorites: fr ? 'Widowmaker et Doomfist' : 'Widowmaker and Doomfist', rank: 'Grandmaster', icon: 'wings' },
+    { game: 'Marvel Rivals', favorites: 'Spider-Man', rank: 'Eternity', top: fr ? 'Top 0,1 %' : 'Top 0.1%', icon: 'star' },
+    { game: 'League of Legends', favorites: fr ? 'Lee Sin et Yasuo' : 'Lee Sin and Yasuo', rank: 'Master', icon: 'crest' },
+  ]
 }
 
 export function positions(fr: boolean) {
@@ -26,8 +34,8 @@ export function positions(fr: boolean) {
       company: 'Amazon', city: 'Lyon', role: 'IT Support Engineer',
       period: fr ? 'Juin 2026 – Sept. 2026' : 'Jun 2026 – Sep 2026',
       summary: fr
-        ? 'Exploitation des réseaux et des systèmes de deux centres logistiques en activité 24 h/24.'
-        : 'Managed network and IT operations across two fulfillment centers running 24/7.',
+        ? 'À Lyon, je faisais partie de l’équipe qui veillait sur deux sites ouverts 24 h/24.'
+        : 'In Lyon, I worked on the IT team supporting two sites that ran around the clock.',
       details: fr ? [
         'Pour les ouvertures de sites, j’ai vérifié le réseau de bout en bout, du câblage et des points d’accès Wi-Fi aux commutateurs et routeurs SD-WAN.',
         'En astreinte, j’ai diagnostiqué des incidents critiques avec les équipes réseau et production, rétabli le service et recherché les causes des pannes.',
@@ -40,8 +48,8 @@ export function positions(fr: boolean) {
       company: 'Amazon', city: 'Augny', role: 'IT Support Engineer Intern',
       period: fr ? 'Mai 2025 – Nov. 2025' : 'May 2025 – Nov 2025',
       summary: fr
-        ? 'Déploiement de réseaux industriels et développement d’un outil de supervision sur AWS.'
-        : 'Deployed industrial networks and built an AWS monitoring tool for production printers.',
+        ? 'À Augny, j’ai travaillé sur le réseau des lignes de production. C’est aussi là que j’ai développé mon premier prototype de supervision des imprimantes sur AWS.'
+        : 'In Augny, I helped connect the production lines and built a prototype to monitor the site’s printers on AWS.',
       details: fr ? [
         'J’ai conçu la topologie réseau et coordonné le câblage et la configuration des commutateurs pour huit machines automatisées.',
         'J’ai piloté le déploiement de 42 stations de production sur trois étages. La capacité du site est passée de 550 000 à 625 000 unités par jour.',
@@ -56,8 +64,8 @@ export function positions(fr: boolean) {
       company: 'PwC', city: 'Neuilly-sur-Seine', role: 'Cyber Threat Analyst Intern',
       period: fr ? 'Avr. 2024 – Sept. 2024' : 'Apr 2024 – Sep 2024',
       summary: fr
-        ? 'Veille quotidienne sur les cybermenaces et présentation des risques aux équipes de sécurité.'
-        : 'Analyzed emerging cyber threats and briefed security teams on what to prioritize.',
+        ? 'Mon rôle consistait à repérer les menaces qui méritaient l’attention des équipes de sécurité.'
+        : 'My job was to work out which threats the security teams needed to hear about.',
       details: fr ? [
         'Dans ThreatQ, j’ai recoupé les informations sur les campagnes de logiciels malveillants, les vulnérabilités et les groupes qui les exploitent.',
         'Chaque semaine, j’ai rédigé une synthèse et présenté mes conclusions à la direction sécurité de PwC et aux membres du CIX-A.',
@@ -75,8 +83,8 @@ export function projects(fr: boolean) {
       id: 'monitoring', title: 'AWS Printer Monitoring',
       category: fr ? 'Supervision IoT' : 'IoT monitoring',
       description: fr
-        ? 'Repérer les signes de défaillance des imprimantes industrielles avant un arrêt de production.'
-        : 'A dashboard that helps operators spot printer faults before they interrupt a production line.',
+        ? 'Une imprimante d’étiquettes qui tombe en panne peut bloquer tout un poste. J’ai conçu un tableau de bord pour repérer les premiers signes de panne.'
+        : 'A faulty label printer can stop a packing station. I built a dashboard to help the team spot problems early.',
       stack: ['Python', 'AWS IoT Core', 'Lambda', 'DynamoDB'],
       story: fr
         ? 'Dans un centre logistique, une imprimante en panne peut bloquer tout un poste. Chez Amazon, j’ai développé un prototype pour centraliser l’état du parc et aider les équipes à intervenir plus tôt.'
@@ -95,8 +103,8 @@ export function projects(fr: boolean) {
       id: 'autoclipper', title: 'AutoClipper',
       category: fr ? 'Vision par ordinateur' : 'Computer vision',
       description: fr
-        ? 'Un bot Discord qui transforme des clips Twitch en vidéos verticales sous-titrées.'
-        : 'A Discord bot that turns Twitch clips into vertical videos with synchronized captions.',
+        ? 'Tu envoies un lien Twitch dans Discord. Le bot recadre la webcam et le jeu, puis ajoute les sous-titres.'
+        : 'Drop a Twitch link in Discord and the bot reframes the webcam and gameplay, then adds captions.',
       stack: ['Python', 'YOLOv8', 'OpenCV', 'FFmpeg'],
       story: fr
         ? 'Pour passer d’un stream horizontal à une vidéo verticale, il faut retrouver la webcam du streamer, recadrer le jeu puis caler les sous-titres. J’ai automatisé ces trois étapes à partir d’un lien Twitch envoyé dans Discord.'
