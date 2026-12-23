@@ -120,16 +120,22 @@ h3 { font-weight: 540; font-size: 20px; letter-spacing: -.025em; line-height: 1.
 .project-art, .rank-icon { display: block; width: 100%; aspect-ratio: 1; background-image: url('/sprites.svg'); background-size: 500% 100%; image-rendering: pixelated }
 .autoclipper .project-art { background-position: 75% 0 }
 .monitoring .project-art { background-position: 100% 0 }
+.duel .project-art { background: url('/1v1.svg') center / contain no-repeat }
+.project-heading { display: flex; align-items: center; gap: 16px }
+.project-heading h3 { flex: 1 }
 .project h3 button { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; gap: 10px }
 .project h3 button::after { content: ''; position: absolute; inset: 0 }
+.duel h3 button { justify-content: flex-start }
+.play-link { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 7px; background: #ffb63f; color: #20170d; font-size: 15px; font-weight: 580 }
+.play-link:hover { background: #ffca75 }
 .project h3 svg { color: var(--muted); transition: transform .2s }
-.project:hover h3 svg { color: var(--accent); transform: translate(2px, -2px) }
+.project h3 button:hover svg { color: var(--accent); transform: translate(2px, -2px) }
 .project-info > p { max-width: 675px; margin: 8px 26px 13px 0; color: var(--body) }
 .tags { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: 4px 11px; color: var(--muted); font-size: 14px }
 .tags li + li::before { content: '·'; margin-right: 11px; color: var(--accent) }
 .category { color: var(--accent); font-size: 14px; margin: 0 30px 9px 0 }
 .project-dialog h3 { font-size: 26px }
-.project-dialog h3 + p { color: var(--body); margin: 14px 0 23px }
+.project-dialog .project-heading + p { color: var(--body); margin: 14px 0 23px }
 
 /* Skills and education */
 .skill-list, .qualification { border-top: 1px solid var(--line) }

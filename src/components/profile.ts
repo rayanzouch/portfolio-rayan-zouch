@@ -119,7 +119,27 @@ export function projects(fr: boolean) {
         ['Captions', 'AssemblyAI transcribes the audio, with Whisper as a fallback. The bot syncs captions word by word and returns the video.'],
       ],
     },
-  ]
+    {
+      id: 'duel', title: '1v1.gg', playUrl: 'https://play.1v1gg.workers.dev/',
+      category: fr ? 'Jeu multijoueur sur navigateur' : 'Multiplayer browser game',
+      description: fr
+        ? 'Défie un ami ou affronte un joueur de ton niveau. À chaque manche, un des 34 mini-jeux est tiré au sort. Le premier à gagner trois manches remporte le duel.'
+        : 'Challenge a friend or play against someone at your skill level. Each round features a random pick from 34 mini-games. First to three wins takes the match.',
+      stack: ['JavaScript', 'Cloudflare Workers', 'D1', 'WebSockets'],
+      story: fr
+        ? 'J’ai créé 1v1.gg pour défier mes amis avec un simple lien, sans avoir à créer de compte. Tu peux gagner une manche grâce à tes réflexes et perdre la suivante parce que tu dessines mal les cercles.'
+        : 'I built 1v1.gg so I could send a friend a link and start playing right away, without signing up. You can win one round on reflexes and lose the next because you’re terrible at drawing circles.',
+      steps: fr ? [
+        ['Trouver un adversaire', 'Le matchmaking cherche d’abord un joueur au classement proche du tien. Il élargit la recherche après 15 secondes, puis après 45 secondes.'],
+        ['Jouer à armes égales', 'Les deux navigateurs reçoivent la même valeur de départ pour générer une épreuve identique. Dans Aim Duel, les cibles apparaissent aux mêmes endroits pour les deux joueurs.'],
+        ['Suivre le duel', 'Les Durable Objects de Cloudflare signalent la fin d’une manche ou le départ d’un joueur par WebSocket. Si la connexion se coupe, le navigateur interroge l’API par HTTP.'],
+      ] : [
+        ['Finding an opponent', 'Matchmaking starts with players close to your rating. It widens the search after 15 seconds and again after 45 seconds.'],
+        ['Keeping it fair', 'Both browsers use the same random seed to generate each challenge. In Aim Duel, that means both players see targets in the same places.'],
+        ['Keeping players in sync', 'Cloudflare Durable Objects notify players over WebSockets when a round ends or an opponent leaves. If the socket drops, the browser falls back to HTTP polling.'],
+      ],
+    },
+  ].reverse()
 }
 
 export function skillGroups(fr: boolean) {
